@@ -115,14 +115,10 @@ const buildVue = async () => {
 const start = async () => {
   await buildUtils();
   await buildLowlight();
-  await buildShiki();
   await buildCore();
   await buildFile();
   await buildCli();
   await buildReact();
-  await buildSolid();
-  await buildSvelte();
-  await buildVue();
   process.exit(0);
 };
 
