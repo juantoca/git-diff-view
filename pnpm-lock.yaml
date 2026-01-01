@@ -72,7 +72,7 @@ importers:
         specifier: ^0.6.14
         version: 0.6.14(prettier-plugin-svelte@3.4.0(prettier@3.6.2)(svelte@5.39.12))(prettier@3.6.2)
       project-tool:
-        specifier: https://github.com/MrWangJustToDo/project-tool.git
+        specifier: https://github.com/MrWangJustToDo/project-tool.git#bdab2efaaec614833f7ecaea80d39585a4225fe0
         version: https://codeload.github.com/MrWangJustToDo/project-tool/tar.gz/bdab2efaaec614833f7ecaea80d39585a4225fe0(typescript@5.9.3)
       rollup-plugin-postcss:
         specifier: ^4.0.2
