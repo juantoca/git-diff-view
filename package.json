@@ -48,7 +48,7 @@
     "postcss-prefix-selector": "^2.1.0",
     "prettier": "^3.6.2",
     "prettier-plugin-tailwindcss": "^0.6.14",
-    "project-tool": "https://github.com/MrWangJustToDo/project-tool.git",
+    "project-tool": "https://github.com/MrWangJustToDo/project-tool.git#bdab2efaaec614833f7ecaea80d39585a4225fe0",
     "rollup-plugin-postcss": "^4.0.2",
     "tailwindcss": "^3.4.18",
     "ts-node": "^10.9.2",
