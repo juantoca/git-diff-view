@@ -69,7 +69,9 @@ const DiffUnifiedOldLine = ({
             diffFile={diffFile}
             side={SplitSide.old}
             onWidgetClick={onAddWidgetClick}
-            onOpenAddWidget={(lineNumber, side) => setWidget({ lineNumber, side })}
+            onOpenAddWidget={(lineNumber, side, startLineNumber) =>
+              setWidget({ lineNumber, side, startLineNumber })
+            }
           />
         )}
         <div className="flex">
@@ -141,7 +143,9 @@ const DiffUnifiedNewLine = ({
             diffFile={diffFile}
             side={SplitSide.new}
             onWidgetClick={onAddWidgetClick}
-            onOpenAddWidget={(lineNumber, side) => setWidget({ lineNumber, side })}
+            onOpenAddWidget={(lineNumber, side, startLineNumber) =>
+              setWidget({ lineNumber, side, startLineNumber })
+            }
           />
         )}
         <div className="flex">
@@ -273,7 +277,9 @@ const _DiffUnifiedLine = memo(
                 lineNumber={unifiedLine.newLineNumber}
                 side={SplitSide.new}
                 onWidgetClick={(...props) => onAddWidgetClick.current?.(...props)}
-                onOpenAddWidget={(lineNumber, side) => setWidget({ lineNumber, side })}
+                onOpenAddWidget={(lineNumber, side, startLineNumber) =>
+              setWidget({ lineNumber, side, startLineNumber })
+            }
               />
             )}
             <div className="flex opacity-[0.5]">

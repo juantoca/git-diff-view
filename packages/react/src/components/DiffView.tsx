@@ -47,11 +47,13 @@ export type DiffViewProps<T> = {
     diffFile,
     side,
     lineNumber,
+    startLineNumber,
     onClose,
   }: {
     lineNumber: number;
     side: SplitSide;
     diffFile: DiffFile;
+    startLineNumber?: number;
     onClose: () => void;
   }) => ReactNode;
   renderExtendLine?: ({

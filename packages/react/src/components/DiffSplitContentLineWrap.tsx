@@ -89,7 +89,9 @@ const InternalDiffSplitLine = ({
                 diffFile={diffFile}
                 onWidgetClick={(...props) => onAddWidgetClick.current?.(...props)}
                 className="absolute left-[100%] z-[1] translate-x-[-50%]"
-                onOpenAddWidget={(lineNumber, side) => setWidget({ lineNumber: lineNumber, side: side })}
+                onOpenAddWidget={(lineNumber, side, startLineNumber) =>
+                  setWidget({ lineNumber: lineNumber, side: side, startLineNumber })
+                }
               />
             )}
             <span data-line-num={oldLine.lineNumber} style={{ opacity: hasChange ? undefined : 0.5 }}>
@@ -109,7 +111,9 @@ const InternalDiffSplitLine = ({
                 diffFile={diffFile}
                 onWidgetClick={(...props) => onAddWidgetClick.current?.(...props)}
                 className="absolute right-[100%] z-[1] translate-x-[50%]"
-                onOpenAddWidget={(lineNumber, side) => setWidget({ lineNumber: lineNumber, side: side })}
+                onOpenAddWidget={(lineNumber, side, startLineNumber) =>
+                  setWidget({ lineNumber: lineNumber, side: side, startLineNumber })
+                }
               />
             )}
             <DiffContent
@@ -153,7 +157,9 @@ const InternalDiffSplitLine = ({
                 diffFile={diffFile}
                 onWidgetClick={(...props) => onAddWidgetClick.current?.(...props)}
                 className="absolute left-[100%] z-[1] translate-x-[-50%]"
-                onOpenAddWidget={(lineNumber, side) => setWidget({ lineNumber: lineNumber, side: side })}
+                onOpenAddWidget={(lineNumber, side, startLineNumber) =>
+                  setWidget({ lineNumber: lineNumber, side: side, startLineNumber })
+                }
               />
             )}
             <span data-line-num={newLine.lineNumber} style={{ opacity: hasChange ? undefined : 0.5 }}>
@@ -173,7 +179,9 @@ const InternalDiffSplitLine = ({
                 diffFile={diffFile}
                 onWidgetClick={(...props) => onAddWidgetClick.current?.(...props)}
                 className="absolute right-[100%] z-[1] translate-x-[50%]"
-                onOpenAddWidget={(lineNumber, side) => setWidget({ lineNumber: lineNumber, side: side })}
+                onOpenAddWidget={(lineNumber, side, startLineNumber) =>
+                  setWidget({ lineNumber: lineNumber, side: side, startLineNumber })
+                }
               />
             )}
             <DiffContent

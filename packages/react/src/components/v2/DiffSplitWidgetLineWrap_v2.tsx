@@ -24,6 +24,8 @@ const InternalDiffSplitWidgetLine = ({
 
   const setWidget = useWidget.getReadonlyState().setWidget;
 
+  const widgetStartLineNumber = useWidget.getReadonlyState().widgetStartLineNumber;
+
   const { useDiffContext } = useDiffViewContext();
 
   const renderWidgetLine = useDiffContext.useShallowStableSelector((s) => s.renderWidgetLine);
@@ -40,6 +42,7 @@ const InternalDiffSplitWidgetLine = ({
       diffFile,
       side: SplitSide.old,
       lineNumber: oldLine.lineNumber,
+      startLineNumber: widgetStartLineNumber,
       onClose: () => setWidget({}),
     });
 
@@ -49,6 +52,7 @@ const InternalDiffSplitWidgetLine = ({
       diffFile,
       side: SplitSide.new,
       lineNumber: newLine.lineNumber,
+      startLineNumber: widgetStartLineNumber,
       onClose: () => setWidget({}),
     });
 

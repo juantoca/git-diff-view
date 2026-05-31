@@ -123,7 +123,17 @@ export const createDiffWidgetStore = (useDiffContextRef: RefObject<ReturnType<ty
 
     const widgetLineNumber = ref<number>(undefined);
 
-    const setWidget = ({ side, lineNumber }: { side?: SplitSide; lineNumber?: number }) => {
+    const widgetStartLineNumber = ref<number>(undefined);
+
+    const setWidget = ({
+      side,
+      lineNumber,
+      startLineNumber,
+    }: {
+      side?: SplitSide;
+      lineNumber?: number;
+      startLineNumber?: number;
+    }) => {
       const { renderWidgetLine } = useDiffContextRef.current?.getReadonlyState?.() || {};
 
       if (typeof renderWidgetLine !== "function") return;
@@ -131,8 +141,10 @@ export const createDiffWidgetStore = (useDiffContextRef: RefObject<ReturnType<ty
       widgetSide.value = side;
 
       widgetLineNumber.value = lineNumber;
+
+      widgetStartLineNumber.value = startLineNumber;
     };
 
-    return { widgetSide, widgetLineNumber, setWidget };
+    return { widgetSide, widgetLineNumber, widgetStartLineNumber, setWidget };
   });
 };

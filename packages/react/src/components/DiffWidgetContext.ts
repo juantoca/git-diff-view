@@ -7,8 +7,9 @@ export const DiffWidgetContext = createContext<{
   useWidget: UseSelectorWithStore<{
     widgetSide: Ref<SplitSide>;
     widgetLineNumber: Ref<number>;
+    widgetStartLineNumber: Ref<number>;
 
-    setWidget: (props: { side?: SplitSide; lineNumber?: number }) => void;
+    setWidget: (props: { side?: SplitSide; lineNumber?: number; startLineNumber?: number }) => void;
   }>;
 }>(null);
 
