@@ -63,26 +63,30 @@ declare const createDiffConfigStore: (props: DiffViewProps<any> & {
 		};
 	}>;
 	setExtendData: (_extendData: DiffViewProps<any>["extendData"]) => void;
-	renderWidgetLine: import("reactivity-store").Ref<({ diffFile, side, lineNumber, onClose, }: {
+	renderWidgetLine: import("reactivity-store").Ref<({ diffFile, side, lineNumber, startLineNumber, onClose, }: {
 		lineNumber: number;
 		side: SplitSide;
 		diffFile: import("@git-diff-view/core").DiffFile;
+		startLineNumber?: number;
 		onClose: () => void;
-	}) => import("react").ReactNode, ({ diffFile, side, lineNumber, onClose, }: {
+	}) => import("react").ReactNode, ({ diffFile, side, lineNumber, startLineNumber, onClose, }: {
 		lineNumber: number;
 		side: SplitSide;
 		diffFile: import("@git-diff-view/core").DiffFile;
+		startLineNumber?: number;
 		onClose: () => void;
 	}) => import("react").ReactNode>;
-	setRenderWidgetLine: (_renderWidgetLine: ({ diffFile, side, lineNumber, onClose, }: {
+	setRenderWidgetLine: (_renderWidgetLine: ({ diffFile, side, lineNumber, startLineNumber, onClose, }: {
 		lineNumber: number;
 		side: SplitSide;
 		diffFile: import("@git-diff-view/core").DiffFile;
+		startLineNumber?: number;
 		onClose: () => void;
-	}) => import("react").ReactNode) => ({ diffFile, side, lineNumber, onClose, }: {
+	}) => import("react").ReactNode) => ({ diffFile, side, lineNumber, startLineNumber, onClose, }: {
 		lineNumber: number;
 		side: SplitSide;
 		diffFile: import("@git-diff-view/core").DiffFile;
+		startLineNumber?: number;
 		onClose: () => void;
 	}) => import("react").ReactNode;
 	renderExtendLine: import("reactivity-store").Ref<({ diffFile, side, data, lineNumber, onUpdate, }: {
@@ -123,9 +127,11 @@ declare const createDiffConfigStore: (props: DiffViewProps<any> & {
 declare const createDiffWidgetStore: (useDiffContextRef: RefObject<ReturnType<typeof createDiffConfigStore>>) => import("reactivity-store").UseSelectorWithStore<{
 	widgetSide: import("reactivity-store").Ref<SplitSide, SplitSide>;
 	widgetLineNumber: import("reactivity-store").Ref<number, number>;
-	setWidget: ({ side, lineNumber }: {
+	widgetStartLineNumber: import("reactivity-store").Ref<number, number>;
+	setWidget: ({ side, lineNumber, startLineNumber, }: {
 		side?: SplitSide;
 		lineNumber?: number;
+		startLineNumber?: number;
 	}) => void;
 }>;
 export type DiffViewProps<T> = {
@@ -164,10 +170,11 @@ export type DiffViewProps<T> = {
 	diffViewFontSize?: number;
 	diffViewHighlight?: boolean;
 	diffViewAddWidget?: boolean;
-	renderWidgetLine?: ({ diffFile, side, lineNumber, onClose, }: {
+	renderWidgetLine?: ({ diffFile, side, lineNumber, startLineNumber, onClose, }: {
 		lineNumber: number;
 		side: SplitSide;
 		diffFile: DiffFile;
+		startLineNumber?: number;
 		onClose: () => void;
 	}) => ReactNode;
 	renderExtendLine?: ({ diffFile, side, data, lineNumber, onUpdate, }: {
